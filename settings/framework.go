@@ -7,7 +7,7 @@ package settings
 
 import (
 	"fmt"
-	"path/filepath"
+	"path"
 	"strings"
 
 	oscalTypes "github.com/defenseunicorns/go-oscal/src/types/oscal-1-1-3"
@@ -37,7 +37,7 @@ func GetFrameworkShortName(implementation oscalTypes.ControlImplementationSet) (
 
 	// Fallback to the control source string based on trestle
 	// workspace conventions of $MODEL/$MODEL_ID/$MODEL.json.
-	cleanedSource := filepath.Clean(implementation.Source)
+	cleanedSource := path.Clean(implementation.Source)
 	parts := strings.Split(cleanedSource, "/")
 	if len(parts) == expectedPathParts && strings.HasSuffix(parts[filenameIndex], ".json") {
 		return parts[modelIDIndex], true
